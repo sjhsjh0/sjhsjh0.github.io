@@ -12,6 +12,7 @@
   <head>
     {% include head.html %}
     {% include head/custom.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/manual-override.css' | relative_url }}">
     
     {% if page.use_math %}
       {% include mathjax_support.html %}
@@ -41,6 +42,9 @@
     </div>
 
     {% include scripts.html %}
+    {% if page.layout == "single" %}
+      <script defer src="{{ '/assets/js/manual-override-reader.js' | relative_url }}"></script>
+    {% endif %}
   
   </body>
 </html>

@@ -16,11 +16,11 @@ minimal_mistakes_skin    : "air" # "air", "aqua", "contrast", "dark", "dirt", "n
 
 # Site Settings
 locale                   : "ko-KR"
-title                    : "데이터분석/인공지능 공부" 
+title                    : "MANUAL OVERRIDE"
 title_separator          : "|"
 subtitle                 : 
 name                     : "JH"
-description              : "데이터 분석과 인공지능의 공부기록을 남기는 블로그입니다."
+description              : "판단은 사람에게, 반복은 AI에게. AI 에이전트부터 데이터 분석까지, 직접 만들고 검증한 기록."
 url                      : "https://sjhsjh0.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : "sjhsjh0/blog-comments" # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
