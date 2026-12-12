@@ -12,7 +12,8 @@
   <head>
     {% include head.html %}
     {% include head/custom.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/manual-override.css' | relative_url }}?v=2">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mo-mark.svg' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/manual-override.css' | relative_url }}?v=3">
   </head>
 
   <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
@@ -39,7 +40,7 @@
 
     {% include scripts.html %}
     {% if page.layout == "single" %}
-      <script defer src="{{ '/assets/js/manual-override-reader.js' | relative_url }}?v=2"></script>
+      <script defer src="{{ '/assets/js/manual-override-reader.js' | relative_url }}?v=3"></script>
     {% endif %}
   </body>
 </html>

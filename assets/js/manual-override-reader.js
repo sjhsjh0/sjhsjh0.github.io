@@ -10,6 +10,7 @@
     const toggle = document.createElement("button");
     toggle.type = "button";
     toggle.textContent = heading.textContent;
+    toggle.setAttribute("aria-label", heading.textContent);
     menu.id = "mo-chapters";
     toggle.setAttribute("aria-controls", menu.id);
     heading.textContent = "";
@@ -56,10 +57,23 @@
   var content = document.querySelector(".page__content");
   if (!content) return;
 
+  // Previz and other standalone diagrams have no existing link.
+  content.querySelectorAll("figure > img[src]").forEach(function (img) {
+    if (img.closest("a,button")) return;
+    var src = new URL(img.src, document.baseURI);
+    if (src.origin !== location.origin || !isDiagram(src.pathname)) return;
+    var link = document.createElement("a");
+    link.href = src.href;
+    img.before(link);
+    link.appendChild(img);
+  });
+  function isDiagram(path) {
+    return /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(path);
+  }
   var pool = content.querySelectorAll("figure a[href]");
   var eligible = Array.prototype.filter.call(pool, function (link) {
     if (!link.querySelector("img") || link.origin !== location.origin) return false;
-    return /\.(?:avif|gif|jpe?g|png|webp)$/i.test(link.pathname);
+    return isDiagram(link.pathname);
   });
   if (!eligible.length) return;
 
@@ -74,10 +88,32 @@
   close.type = "button";
   close.textContent = "닫기";
   var picture = document.createElement("img");
+  var zoom = document.createElement("button");
+  zoom.type = "button";
+  var pane = document.createElement("div");
+  pane.className = "mo-pan";
+  pane.setAttribute("role", "region");
+  pane.setAttribute("aria-label", "도식");
+  var hint = document.createElement("p");
+  hint.className = "mo-hint";
+  hint.textContent = "그림을 좌우로 움직여 읽을 수 있습니다.";
+  function setZoom(large) {
+    pane.classList.toggle("is-large", large);
+    pane.tabIndex = large ? 0 : -1;
+    zoom.textContent = large ? "전체 보기" : "확대";
+    hint.hidden = !large;
+    pane.scrollLeft = pane.scrollTop = 0;
+  }
+  zoom.addEventListener("click", function () {
+    setZoom(!pane.classList.contains("is-large"));
+  });
   bar.appendChild(label);
+  bar.appendChild(zoom);
   bar.appendChild(close);
   dialog.appendChild(bar);
-  dialog.appendChild(picture);
+  pane.appendChild(picture);
+  dialog.appendChild(pane);
+  dialog.appendChild(hint);
   document.body.appendChild(dialog);
   var previous;
 
@@ -91,6 +127,7 @@
       previous = link;
       picture.alt = link.querySelector("img").alt;
       picture.src = link.href;
+      setZoom(window.matchMedia("(max-width: 760px)").matches);
       dialog.showModal();
       close.focus();
     }, true);

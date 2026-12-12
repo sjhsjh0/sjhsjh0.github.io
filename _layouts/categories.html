@@ -10,11 +10,11 @@ layout: default
     </div>
     {{ content }}
     <nav class="mo-filters" aria-label="주제 바로가기">
-      {% for category in site.categories %}
+      {% for category in site.categories reversed %}
         <a href="#{{ category.first | slugify }}">{{ category.first | escape }} <span>{{ category.last.size }}</span></a>
       {% endfor %}
     </nav>
-    {% for category in site.categories %}
+    {% for category in site.categories reversed %}
       <section id="{{ category.first | slugify }}">
         <div class="mo-topic-head">
           <h2>{{ category.first | escape }}</h2>

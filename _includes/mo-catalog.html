@@ -26,7 +26,12 @@
   </div>
   <div class="mo-filters" role="group" aria-label="주제로 필터링" hidden>
     <button type="button" data-topic="" aria-pressed="true">전체</button>
+    {% assign lead_topic = site.posts.first.categories.first %}
+    {% if lead_topic %}
+      <button type="button" data-topic="{{ lead_topic | escape }}" aria-pressed="false">{{ lead_topic | escape }}</button>
+    {% endif %}
     {% for category in site.categories %}
+      {% if category.first == lead_topic %}{% continue %}{% endif %}
       <button type="button" data-topic="{{ category.first | escape }}" aria-pressed="false">{{ category.first | escape }}</button>
     {% endfor %}
   </div>
