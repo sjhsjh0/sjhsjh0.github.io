@@ -1,0 +1,23 @@
+{% assign item = site.data.covers[post.url] %}
+{% assign summary = item.summary | default: post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 140 %}
+{% assign art = item.art | default: post.categories.first | default: 'grid' | slugify %}
+<li{% if off_page %} hidden data-off-page{% endif %}
+    data-topics="{{ post.categories | jsonify | escape }}"
+    data-terms="{{ post.tags | join: ' ' | escape }} {{ post.description | escape }} {{ summary | escape_once }}">
+  <a class="mo-row" href="{{ post.url | relative_url }}">
+    <span class="mo-thumb mo-thumb--{{ art }}" aria-hidden="true">
+      {% include mo-thumb.html %}
+    </span>
+    <span class="mo-row-copy">
+      <span class="mo-meta">
+        <strong>{{ post.categories.first | default: 'Blog' | escape }}</strong>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+      </span>
+      <span class="mo-row-title">{{ post.title | strip | escape }}</span>
+      {% if item.summary %}<span class="mo-summary">{{ item.summary | escape }}</span>{% endif %}
+    </span>
+    <svg class="mo-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M5 19 19 5M6 5h13v13"/>
+    </svg>
+  </a>
+</li>

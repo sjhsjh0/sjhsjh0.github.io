@@ -1,0 +1,48 @@
+{% assign current_page = paginator.page | default: 1 %}
+{% assign start = current_page | minus: 1 | times: site.paginate %}
+{% assign finish = start | plus: site.paginate %}
+{% unless paginator %}{% assign finish = site.posts.size %}{% endunless %}
+{% assign catalog_title = '글 목록' %}
+{% if page.layout == 'search' %}
+  {% assign catalog_title = '글 검색' %}
+  {% assign finish = site.posts.size %}
+{% elsif current_page == 1 %}
+  {% assign start = 1 %}
+{% else %}
+  {% capture catalog_title %}이전 글 · {{ current_page }}{% endcapture %}
+{% endif %}
+<section class="mo-wrap mo-catalog" id="writing" aria-labelledby="mo-log-title">
+  <div class="mo-tools">
+    {% if page.layout == 'search' or current_page > 1 %}
+      <h1 id="mo-log-title">{{ catalog_title }}</h1>
+    {% else %}
+      <h2 id="mo-log-title">{{ catalog_title }}</h2>
+    {% endif %}
+    <span class="mo-count" role="status" aria-atomic="true">전체 {{ site.posts.size }}편</span>
+    <label class="mo-field" hidden>
+      {% include mo-search-icon.html %}
+      <input id="search" type="search" aria-label="글 제목, 요약, 태그 검색" placeholder="제목, 요약, 태그 검색" autocomplete="off" aria-controls="mo-results">
+    </label>
+  </div>
+  <div class="mo-filters" role="group" aria-label="주제로 필터링" hidden>
+    <button type="button" data-topic="" aria-pressed="true">전체</button>
+    {% for category in site.categories %}
+      <button type="button" data-topic="{{ category.first | escape }}" aria-pressed="false">{{ category.first | escape }}</button>
+    {% endfor %}
+  </div>
+  <ul class="mo-list" id="mo-results">
+    {% for post in site.posts %}
+      {% assign off_page = false %}
+      {% if forloop.index0 < start or forloop.index0 >= finish %}
+        {% assign off_page = true %}
+      {% endif %}
+      {% include mo-row.html %}
+    {% endfor %}
+  </ul>
+  <div class="mo-empty" hidden>
+    <p>조건에 맞는 글이 없습니다.</p>
+    <button type="button">검색과 필터 초기화</button>
+  </div>
+  {% include paginator.html %}
+</section>
+<script defer src="{{ '/assets/js/mo-catalog.js' | relative_url }}"></script>

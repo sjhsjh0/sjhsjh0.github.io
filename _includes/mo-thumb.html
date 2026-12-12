@@ -1,0 +1,34 @@
+<svg viewBox="0 0 160 96" width="160" height="96" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+  {% case art %}
+    {% when 'camera' %}
+      <path d="M12 84 132 15M21 90l124-70M25 70l15 9m3-20 16 10m1-20 18 10m0-20 18 10m-1-20 18 10" opacity=".4"/>
+      <g fill="var(--tile)">
+        <path d="m50 44 31-17 30 16-32 18zM50 44v23l29 16V61m32-18v22L79 83"/>
+        <path d="m75 63 24-13 11 7-23 13z"/>
+        <path d="m50 49-15-11v25l15-7zm61 0 17-11v30l-17-11z" fill="currentColor"/>
+        <circle cx="64" cy="33" r="13"/><circle cx="92" cy="26" r="13"/>
+        <circle cx="64" cy="33" r="4"/><circle cx="92" cy="26" r="4"/>
+      </g>
+      <path d="m131 37 26-14m-26 46 26 14" opacity=".65" stroke-dasharray="3 4"/>
+    {% when 'layers' or 'dataset' or 'sql' %}
+      <path d="m35 58 45 24 45-24-45-24z" fill="currentColor" fill-opacity=".16"/>
+      <path d="m35 46 45 24 45-24-45-24z" fill="var(--tile)"/>
+      <path d="m35 34 45 24 45-24-45-24z" fill="var(--tile)"/>
+      <path d="m52 34 28 15 28-15-28-15z" fill="currentColor" fill-opacity=".24"/>
+      <path d="m68 34 12 6 12-6-12-6z" fill="currentColor"/>
+      <path d="M35 34v24m90-24v24M80 58v24M16 44l18 10m92-10 18 10" stroke-dasharray="2 4"/>
+    {% when 'prompt' %}
+      <rect x="39" y="17" width="83" height="62" rx="5" fill="var(--tile)"/>
+      <path d="M40 32h81M48 25h1m6 0h1m6 0h1M52 45l11 9-11 9m18-1h16" stroke-width="2.5"/>
+      <path d="M112 41v21" stroke-dasharray="2 3"/>
+    {% when 'chip' %}
+      <path d="M46 15h68v66H46zM56 25h48v46H56zM68 37h24v22H68z"/>
+      <path d="M55 4v11m12-9v9m12-9v9m12-9v9m12-11v11M55 81v11m12-11v9m12-9v9m12-9v9m12-9v11M21 27h25M9 41h37M9 55h37M21 69h25m68-42h25m-25 14h37m-37 14h37m-37 14h25"/>
+    {% when 'datascience' or 'statistics' or 'competitions' %}
+      <path d="M23 16v62h116M24 65c47 0 30-44 56-44s11 44 56 44M24 58c44 0 36-27 56-27s15 27 56 27"/>
+      <path d="M80 12v66M44 22v56m72-56v56M23 43h111" stroke-dasharray="2 4" opacity=".7"/>
+    {% else %}
+      <path d="M33 28 80 15l47 33-47 33-47-13 47-53m-47 13 47 53m-47-53 47 20 47 0m-94 20 47-20" opacity=".85"/>
+      <g fill="var(--tile)" stroke-width="2"><circle cx="33" cy="28" r="6"/><circle cx="33" cy="68" r="6"/><circle cx="80" cy="15" r="6"/><circle cx="80" cy="48" r="6"/><circle cx="80" cy="81" r="6"/><circle cx="127" cy="48" r="7" fill="currentColor"/></g>
+  {% endcase %}
+</svg>

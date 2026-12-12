@@ -1,0 +1,18 @@
+# Optional short headlines and introductory copy for the front page.
+# Post titles, permalinks and article metadata stay in _posts.
+"/ai/gpt-6-3-astra-use-cases/":
+  title: "GPT-6.3 Astra 실사용 사례 6가지"
+  summary: "화이트보드에 그린 화면을 시제품으로 옮기고, 오래된 코드에서 병목을 찾는다. 개발자들이 Astra에 맡긴 여섯 가지 작업을 살펴봤다."
+  art: chip
+"/ai/blender-camera-previz/":
+  summary: "AI 영상 속 인물이 뭉개진 이유를 찾기 위해 Blender에서 카메라가 지나갈 길부터 그려봤다."
+  art: camera
+"/ai/personal-ai-agent-agent-desk/":
+  summary: "식당 추천부터 예약까지, 에이전트가 직접 처리할 일과 사람의 확인이 필요한 일을 나눠봤다."
+  art: layers
+"/datascience/ensemble/":
+  art: nodes
+"/ai/prompt/":
+  art: prompt
+"/ai/chatgpt/":
+  art: prompt

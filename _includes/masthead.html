@@ -1,35 +1,16 @@
-{% capture logo_path %}{{ site.logo }}{% endcapture %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
-        {% endunless %}
-        <a class="site-title" href="{{ '/' | relative_url }}">
-          {{ site.masthead_title | default: site.title }}
-          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle }}</span>{% endif %}
-        </a>
-        <ul class="visible-links">
-          {%- for link in site.data.navigation.main -%}
-            <li class="masthead__menu-item">
-              <a href="{{ link.url | relative_url }}"{% if link.description %} title="{{ link.description }}"{% endif %}>{{ link.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
-        {% if site.search == true %}
-        <button class="search__toggle" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[site.locale].search_label | default: "Toggle search" }}</span>
-          <i class="fas fa-search"></i>
-        </button>
-        {% endif %}
-        <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[site.locale].menu_label | default: "Toggle menu" }}</span>
-          <div class="navicon"></div>
-        </button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
-</div>
+<header class="mo-head">
+  <nav class="mo-wrap mo-nav" id="site-nav" aria-label="주 메뉴">
+    <a class="mo-brand" href="{{ '/' | relative_url }}">
+      <svg width="34" height="26" viewBox="0 0 36 26" fill="currentColor" aria-hidden="true">
+        <path d="M0 24 10 2h7L7 24zm11 0L21 2h7L18 24zM23 24l6-13 6 13z"/>
+      </svg>
+      {{ site.title | escape }}
+    </a>
+    <span class="mo-motto">판단은 사람에게, 반복은 AI에게.</span>
+    <a class="mo-all" href="{{ '/#writing' | relative_url }}">글 목록</a>
+    <a href="{{ '/categories/' | relative_url }}"{% if page.layout == 'categories' %} aria-current="page"{% endif %}>주제별 글</a>
+    <a class="mo-find" href="{{ '/search/' | relative_url }}" aria-label="검색"{% if page.layout == 'search' %} aria-current="page"{% endif %}>
+      {% include mo-search-icon.html %}<span>검색</span>
+    </a>
+  </nav>
+</header>

@@ -2,83 +2,33 @@
 layout: default
 ---
 
-{% if paginator %}
-  {% assign entries = paginator.posts %}
-{% else %}
-  {% assign entries = site.posts %}
-{% endif %}
-{% assign latest = entries.first %}
-<main id="main" class="mo-home">
+<main id="main" class="mo-index">
   {{ content }}
+  {% assign latest = site.posts.first %}
   {% if paginator == nil or paginator.page == 1 %}
-  <section class="mo-hero" aria-labelledby="mo-title">
-    <div class="mo-wrap mo-hero-grid">
-      <div class="mo-hero-copy">
-        <p class="mo-identity"><span aria-hidden="true"></span> JH의 기술 블로그</p>
-        <h1 id="mo-title">MANUAL<br>OVERRIDE<span>.</span></h1>
-        <p class="mo-tagline">판단은 사람에게, 반복은 AI에게.</p>
-        <p class="mo-deck">AI 에이전트부터 데이터 분석까지.<br>직접 만들고 검증한 기록을 남깁니다.</p>
-        <a class="mo-cta" href="#latest-feature">최신 글 읽기 <span aria-hidden="true">↓</span></a>
-      </div>
-      <aside class="mo-console" aria-label="블로그의 작업 원칙">
-        <div class="mo-console-header"><span>작업 제어판</span><span aria-hidden="true">◆</span></div>
-        <div class="mo-toggle" aria-hidden="true"><span></span></div>
-        <div class="mo-console-row"><span>판단과 승인</span><strong>HUMAN</strong></div>
-        <div class="mo-console-row"><span>반복과 실행</span><strong>AI</strong></div>
-        <p>자동으로 할 일과 직접 결정할 일을 나눕니다.</p>
-      </aside>
-    </div>
-  </section>
-  {% if latest %}
-  {% assign teaser = latest.header.teaser %}
-  {% assign teaser_alt = latest.header.teaser_alt | default: "" %}
-  {% if latest.url == "/ai/personal-ai-agent-agent-desk/" %}
-    {% assign teaser = "/assets/images/personal-ai-agent-agent-desk/personal-ai-harness.webp" %}
-    {% assign teaser_alt = "Personal AI Agent의 다섯 단계 작업 흐름" %}
-  {% elsif latest.url == "/ai/blender-camera-previz/" %}
-    {% assign teaser_alt = "고정된 피사체 사이를 지나는 카메라 동선" %}
-  {% endif %}
-  <section id="latest-feature" class="mo-wrap mo-feature{% unless teaser %} mo-feature--text{% endunless %}" aria-labelledby="mo-latest">
-    <div class="mo-feature-copy">
-      <p class="mo-section-label">최신 글</p>
-      <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%Y.%m.%d" }}</time>
-      <h2 id="mo-latest"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
-      <p>{{ latest.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 160 | escape }}</p>
-      <a class="mo-underlink" href="{{ latest.url | relative_url }}">전체 글 읽기 <span aria-hidden="true">↗</span></a>
-    </div>
-    {% if teaser %}
-      <a class="mo-feature-visual" href="{{ latest.url | relative_url }}" aria-label="{{ latest.title | escape }} 글 읽기">
-        <span class="mo-visual-tag"><span aria-hidden="true">■</span> {{ latest.categories.first | default: "FEATURE" | escape }}</span>
-        <img src="{{ teaser | relative_url }}" alt="{{ teaser_alt | escape }}" fetchpriority="high">
-      </a>
+    {% if latest %}
+      <section class="mo-feature" id="latest-feature" aria-labelledby="mo-title">
+        <div class="mo-wrap mo-stage">
+          <div class="mo-copy">
+            <div class="mo-kicker">
+              <strong>최신 글</strong>
+              {% if latest.categories.first %}<span>{{ latest.categories.first | escape }}</span>{% endif %}
+              <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: "%Y.%m.%d" }}</time>
+            </div>
+            {% assign cover = site.data.covers[latest.url] %}
+            <h1 id="mo-title"><a href="{{ latest.url | relative_url }}">{{ cover.title | default: latest.title | escape }}</a></h1>
+            <p>{{ cover.summary | default: latest.description | default: latest.excerpt | strip_html | normalize_whitespace | truncate: 115 | escape_once }}</p>
+            <a class="mo-cta" href="{{ latest.url | relative_url }}">글 읽기
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="mo-plot" aria-hidden="true">
+            <canvas width="660" height="410"></canvas>
+          </div>
+        </div>
+      </section>
+      <script defer src="{{ '/assets/js/mo-terrain.js' | relative_url }}"></script>
     {% endif %}
-  </section>
   {% endif %}
-  <nav class="mo-wrap mo-topics" aria-label="주제별 글">
-    <a href="{{ '/categories/#ai' | relative_url }}"><span>AI와 에이전트</span><span aria-hidden="true">↗</span></a>
-    <a href="{{ '/categories/#competitions' | relative_url }}"><span>구현·대회</span><span aria-hidden="true">↗</span></a>
-    <a href="{{ '/categories/#statistics' | relative_url }}"><span>데이터 기초</span><span aria-hidden="true">↗</span></a>
-  </nav>
-  {% else %}
-  <header class="mo-wrap mo-archive-intro"><h1>이전 글</h1><p>최신 글부터 날짜순으로 정리했습니다.</p></header>
-  {% endif %}
-  <section class="mo-wrap mo-log" id="writing" aria-labelledby="mo-log-title">
-    <div class="mo-log-header">
-      <h2 id="mo-log-title">글 목록</h2>
-      <a class="mo-underlink" href="{{ '/categories/' | relative_url }}">전체 주제 보기 <span aria-hidden="true">↗</span></a>
-    </div>
-    <ul class="mo-log-list">
-      {% for post in entries %}
-        {% if paginator == nil or paginator.page == 1 %}
-          {% if forloop.first %}{% continue %}{% endif %}
-        {% endif %}
-        <li>
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
-          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-          {% if post.categories.first %}<span class="mo-category">{{ post.categories.first | escape }}</span>{% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-    {% include paginator.html %}
-  </section>
+  {% include mo-catalog.html %}
 </main>

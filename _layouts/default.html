@@ -12,17 +12,13 @@
   <head>
     {% include head.html %}
     {% include head/custom.html %}
-    <link rel="stylesheet" href="{{ '/assets/css/manual-override.css' | relative_url }}">
-    
-    {% if page.use_math %}
-      {% include mathjax_support.html %}
-    {% endif %}
+    <link rel="stylesheet" href="{{ '/assets/css/manual-override.css' | relative_url }}?v=2">
   </head>
 
   <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
     {% include_cached skip-links.html %}
     {% include_cached browser-upgrade.html %}
-    {% include_cached masthead.html %}
+    {% include masthead.html %}
 
     <div class="initial-content">
       {{ content }}
@@ -43,8 +39,7 @@
 
     {% include scripts.html %}
     {% if page.layout == "single" %}
-      <script defer src="{{ '/assets/js/manual-override-reader.js' | relative_url }}"></script>
+      <script defer src="{{ '/assets/js/manual-override-reader.js' | relative_url }}?v=2"></script>
     {% endif %}
-  
   </body>
 </html>

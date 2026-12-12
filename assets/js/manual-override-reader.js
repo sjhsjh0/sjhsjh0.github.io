@@ -1,5 +1,57 @@
 (function () {
   "use strict";
+  const content = document.querySelector(".page__content");
+  if (!content) return;
+
+  const menu = content.querySelector(".toc__menu");
+  const heading = content.querySelector(".toc .nav__title");
+  if (menu && heading) {
+    const narrow = window.matchMedia("(max-width: 1023px)");
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.textContent = heading.textContent;
+    menu.id = "mo-chapters";
+    toggle.setAttribute("aria-controls", menu.id);
+    heading.textContent = "";
+    heading.appendChild(toggle);
+    const expand = open => {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+    const adapt = () => {
+      toggle.disabled = !narrow.matches;
+      expand(!narrow.matches);
+    };
+    toggle.addEventListener("click", () => expand(menu.hidden));
+    if (narrow.addEventListener) narrow.addEventListener("change", adapt);
+    else narrow.addListener(adapt);
+    adapt();
+  }
+
+  const progress = document.createElement("div");
+  progress.setAttribute("aria-hidden", "true");
+  progress.className = "mo-progress";
+  document.body.appendChild(progress);
+  let pending = false;
+  function draw() {
+    const box = content.getBoundingClientRect();
+    const ratio = (window.innerHeight - box.top) / Math.max(1, box.height);
+    progress.style.transform = "scaleX(" + Math.min(1, Math.max(0, ratio)) + ")";
+    pending = false;
+  }
+  function schedule() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  if (window.ResizeObserver) new ResizeObserver(schedule).observe(content);
+  draw();
+}());
+
+(function () {
+  "use strict";
   if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   var content = document.querySelector(".page__content");
   if (!content) return;
