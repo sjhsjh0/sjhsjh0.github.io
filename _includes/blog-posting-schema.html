@@ -1,0 +1,25 @@
+{%- assign article_title = page.title | markdownify | strip_html | normalize_whitespace -%}
+{%- assign article_description = page.description | default: page.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 320 -%}
+{%- assign article_author = author.name | default: site.name -%}
+{%- assign article_image = page.header.og_image | default: page.header.overlay_image | default: page.header.image -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "url": {{ canonical_url | jsonify | replace: '<', '\u003c' }},
+  "mainEntityOfPage": {{ canonical_url | jsonify | replace: '<', '\u003c' }},
+  "headline": {{ article_title | jsonify | replace: '<', '\u003c' }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  {% if page.last_modified_at -%}
+  "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},
+  {% endif -%}
+  {% if article_description != empty -%}
+  "description": {{ article_description | jsonify | replace: '<', '\u003c' }},
+  {% endif -%}
+  {% if article_image -%}
+  "image": {{ article_image | absolute_url | jsonify | replace: '<', '\u003c' }},
+  {% endif -%}
+  "author": { "@type": "Person", "name": {{ article_author | jsonify | replace: '<', '\u003c' }} },
+  "isPartOf": { "@type": "Blog", "name": {{ site.title | jsonify | replace: '<', '\u003c' }}, "url": {{ '/' | absolute_url | jsonify }} }
+}
+</script>

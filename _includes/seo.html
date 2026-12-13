@@ -137,6 +137,10 @@
   }
 </script>
 
+{% if page.collection == "posts" and page.published != false and page.sitemap != false and page.search != false and page.noindex != true %}
+  {% include blog-posting-schema.html %}
+{% endif %}
+
 {% if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}" />
 {% endif %}

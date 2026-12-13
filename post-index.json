@@ -1,0 +1,37 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "version": 1,
+  "site": {
+    "title": {{ site.title | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "description": {{ site.description | jsonify }}
+  },
+  "posts": [
+    {%- assign separator = '' -%}
+    {%- for post in site.posts -%}
+      {%- unless post.published == false or post.sitemap == false or post.search == false or post.noindex == true -%}
+        {%- assign post_url = post.canonical_url -%}
+        {%- unless post_url -%}
+          {%- assign post_url = post.url | replace: 'index.html', '' | absolute_url -%}
+        {%- endunless -%}
+        {%- assign summary = post.description | default: post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 320 -%}
+        {{ separator }}
+    {
+      "title": {{ post.title | markdownify | strip_html | normalize_whitespace | jsonify }},
+      "url": {{ post_url | jsonify }},
+      "summary": {{ summary | jsonify }},
+      "published_at": {{ post.date | date_to_xmlschema | jsonify }},
+      {% if post.last_modified_at -%}
+      "updated_at": {{ post.last_modified_at | date_to_xmlschema | jsonify }},
+      {% endif -%}
+      "categories": {{ post.categories | jsonify }},
+      "tags": {{ post.tags | jsonify }}
+    }
+        {%- assign separator = ',' -%}
+      {%- endunless -%}
+    {%- endfor %}
+  ]
+}
