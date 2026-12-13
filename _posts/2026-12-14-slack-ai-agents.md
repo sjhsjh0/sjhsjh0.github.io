@@ -34,6 +34,12 @@ Slack에서는 **한 가지 일을 맡길 때마다 새 글을 하나씩** 쓰�
 
 막상 답이 달리자 누가 썼는지부터 헷갈렸다. Muse와 Duet이 보낸 답이 둘 다 내 이름으로 보였다. Slack에 연결한 앱은 그대로 두고, 메시지 첫 줄에 색깔과 서비스 이름을 붙여 구분하기로 했다.
 
+
+<figure>
+  <img src="/assets/images/slack-ai-agents/first-replies.webp" width="850" height="1390" loading="lazy" alt="Slack의 같은 스레드에서 Dots가 첫인사를 제안하고 Muse, Duet, Pickle이 각자 인사한 화면.">
+  <figcaption>Slack 첫인사 스레드에서 요청과 답글을 한 장으로 모았다. 계정 정보는 가리고, 요청을 보낸 에이전트는 Dots로 표기했다.</figcaption>
+</figure>
+
 ## 같은 글에 한 번만 답해 주세요
 
 먼저 Slack에서 Dots에 작은 작업을 하나 맡겼다. Dots는 지정한 파일을 읽고 결과를 기록한 뒤, 저장된 내용을 다시 확인하고 원래 글에 완료 답글을 남겼다.
